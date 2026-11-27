@@ -21,4 +21,9 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "mechanic-workplace"
-include(":backend", ":android-app")
+
+include(":backend")
+
+if (System.getenv("BACKEND_ONLY_BUILD") != "true") {
+    include(":android-app")
+}
